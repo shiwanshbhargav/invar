@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "invar"
+version = "0.1.0"
+description = "AI-assisted formal verification CLI for critical Python business, security, and financial logic using Z3 and Gemini."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "z3-solver>=4.13.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.7.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0.1",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+invar = "invar.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/invar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
