@@ -82,4 +82,11 @@ Every bundled example passes standard happy-path unit tests (`tests/test_example
 - `Z3Backend` (`backends/z3_backend.py`): v1 SMT solver implementation.
 - `LeanBackend` (`backends/lean_backend.py`): Stubbed interface reserved for v2 Lean 4 proofs over recursive state machines and nonlinear bounds.
 
-See [`.github/workflows/invar.yml`](.github/workflows/invar.yml) for a drop-in GitHub Actions PR gate.
+See [`.github/workflows/invar.yml`](.github/workflows/invar.yml) for the repository CI workflow (`pytest` on pushes/PRs, plus manual `workflow_dispatch` for live Gemini runs). To gate your own repository PRs with `invar`:
+
+```yaml
+- name: Verify critical invariants
+  env:
+    GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  run: invar check src/billing.py --show-proof
+```
